@@ -1,0 +1,95 @@
+-- Stage1_Embedding.ard: Stage 1 (E_aleph0) — Countable Discrete Syntax Embedding
+-- Historical Lineage: Georg Cantor (1878/1895), Kurt Gödel (1931 Gödel Numbering)
+--
+-- Proves a constructive retraction and strict injectivity for Cantor's diagonal
+-- pairing N x N -> N and Gödel's countable token-stream encoding SymStream -> Nat.
+
+\import Core
+
+-- Finite discrete token stream (countable syntax space Sigma* of cardinality aleph_0)
+\data SymStream
+  | nil
+  | cons Nat SymStream
+
+-- Triangular numbers: tri(n) = 0 + 1 + ... + n
+\func tri (n : Nat) : Nat
+  | 0 => 0
+  | suc n => tri n Nat.+ suc n
+
+-- Cantor Pairing Function: pi(x, y) = tri(x + y) + y
+\func cantorPair (x y : Nat) : Nat
+  => tri (x Nat.+ y) Nat.+ y
+
+-- Step along Cantor's diagonal enumeration
+\func nextCantor (p : Prod Nat Nat) : Prod Nat Nat
+  => \case p.fst, p.snd \with {
+    | 0, y => \new Prod Nat Nat { | fst => suc y | snd => 0 }
+    | suc x, y => \new Prod Nat Nat { | fst => x | snd => suc y }
+  }
+
+-- Constructive decoder N -> N x N
+\func cantorUnpair (n : Nat) : Prod Nat Nat
+  | 0 => \new Prod Nat Nat { | fst => 0 | snd => 0 }
+  | suc n => nextCantor (cantorUnpair n)
+
+-- Key algebraic lemma: stepping along a fixed anti-diagonal increments cantorPair by 1
+\func cantorStepDiag (x y : Nat) : cantorPair x (suc y) = suc (cantorPair (suc x) y)
+  => \let
+       | sumEq : x Nat.+ suc y = suc x Nat.+ y => inv (natSucLeft x y)
+     \in pmap (\lam s => suc (tri s Nat.+ y)) sumEq
+
+-- Key algebraic lemma: jumping from (0, y) to (suc y, 0) increments cantorPair by 1
+\func cantorStepJump (y : Nat) : cantorPair (suc y) 0 = suc (cantorPair 0 y)
+  => \let
+       | h0 : 0 Nat.+ y = y => natZeroLeft y
+     \in pmap (\lam s => suc (tri s Nat.+ y)) (inv h0)
+
+-- Helper proved by induction on the anti-diagonal s = x + y, then on y
+\func cantorRetractDiag (s x y : Nat) (h : x Nat.+ y = s) : cantorUnpair (cantorPair x y) = (\new Prod Nat Nat { | fst => x | snd => y })
+  | 0, 0, 0, _ => idp
+  | 0, 0, suc y, h => \case zeroNeqSuc (inv h)
+  | 0, suc x, 0, h => \case zeroNeqSuc (inv h)
+  | 0, suc x, suc y, h => \case zeroNeqSuc (inv h)
+  | suc s, 0, 0, h0 => \case zeroNeqSuc h0
+  | suc s, suc x', 0, hs =>
+    \let
+      | sEq : x' Nat.+ 0 = s => sucInj hs
+      | hZero : 0 Nat.+ x' = s => concat (natZeroLeft x') sEq
+      | ih : cantorUnpair (cantorPair 0 x') = (\new Prod Nat Nat { | fst => 0 | snd => x' })
+        => cantorRetractDiag s 0 x' hZero
+      | stepEq : cantorPair (suc x') 0 = suc (cantorPair 0 x') => cantorStepJump x'
+    \in concat (pmap cantorUnpair stepEq) (pmap nextCantor ih)
+  | suc s, x, suc y, h =>
+    \let
+      | sumShift : suc x Nat.+ y = suc s => concat (natSucLeft x y) h
+      | ih : cantorUnpair (cantorPair (suc x) y) = (\new Prod Nat Nat { | fst => suc x | snd => y })
+        => cantorRetractDiag (suc s) (suc x) y sumShift
+      | stepEq : cantorPair x (suc y) = suc (cantorPair (suc x) y) => cantorStepDiag x y
+    \in concat (pmap cantorUnpair stepEq) (pmap nextCantor ih)
+
+-- [Theorem 1.1]: Cantor Pairing Retraction (Explicit Left-Inverse)
+\func cantorRetraction (x y : Nat) : cantorUnpair (cantorPair x y) = (\new Prod Nat Nat { | fst => x | snd => y })
+  => cantorRetractDiag (x Nat.+ y) x y idp
+
+-- [Theorem 1.2]: Strict Injectivity of Cantor Pairing
+\func cantorPairInjective {x1 y1 x2 y2 : Nat} (p : cantorPair x1 y1 = cantorPair x2 y2)
+  : Prod (x1 = x2) (y1 = y2) \cowith
+  | fst => pmap (\lam (q : Prod Nat Nat) => q.fst) (concat (inv (cantorRetraction x1 y1)) (concat (pmap cantorUnpair p) (cantorRetraction x2 y2)))
+  | snd => pmap (\lam (q : Prod Nat Nat) => q.snd) (concat (inv (cantorRetraction x1 y1)) (concat (pmap cantorUnpair p) (cantorRetraction x2 y2)))
+
+-- Stage 1 Operator (E_aleph0): Gödel-Cantor Embedding of discrete token streams into Nat
+\func E_aleph0 (s : SymStream) : Nat
+  | nil => 0
+  | cons tok rest => suc (cantorPair tok (E_aleph0 rest))
+
+-- [Theorem 1.3]: E_aleph0 is strictly injective across all finite token utterances (Zero Collision)
+\func E_aleph0_injective {s1 s2 : SymStream} (p : E_aleph0 s1 = E_aleph0 s2) : s1 = s2
+  | {nil}, {nil}, _ => idp
+  | {nil}, {cons t2 r2}, p => \case zeroNeqSuc p
+  | {cons t1 r1}, {nil}, p => \case sucNeqZero p
+  | {cons t1 r1}, {cons t2 r2}, p =>
+    \let
+      | pairEq : cantorPair t1 (E_aleph0 r1) = cantorPair t2 (E_aleph0 r2) => sucInj p
+      | inj : Prod (t1 = t2) (E_aleph0 r1 = E_aleph0 r2) => cantorPairInjective pairEq
+      | tailEq : r1 = r2 => E_aleph0_injective inj.snd
+    \in pmap2 cons inj.fst tailEq

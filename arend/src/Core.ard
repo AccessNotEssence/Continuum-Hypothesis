@@ -1,0 +1,171 @@
+-- Core.ard: Self-contained Homotopy Type Theory & Integer foundations for Arend 1.10
+-- Zero postulates, zero external dependencies.
+
+\data Empty
+
+\record Unit
+
+\data Bool | false | true
+
+\func Not (A : \Type) : \Type => A -> Empty
+
+\record Prod (A B : \Type)
+  | fst : A
+  | snd : B
+
+\record Sigma (A : \Type) (B : A -> \Type)
+  | proj1 : A
+  | proj2 : B proj1
+
+-- Homotopy transport via cubical coercion (coe)
+\func transport {A : \Type} (B : A -> \Type) {a a' : A} (p : a = a') (b : B a) : B a'
+  => coe (\lam i => B (p @ i)) b right
+
+\func inv {A : \Type} {a a' : A} (p : a = a') : a' = a
+  => transport (\lam x => x = a) p idp
+
+\func pmap {A B : \Type} (f : A -> B) {a a' : A} (p : a = a') : f a = f a'
+  => path (\lam i => f (p @ i))
+
+\func pmap2 {A B C : \Type} (f : A -> B -> C) {a a' : A} (p : a = a') {b b' : B} (q : b = b') : f a b = f a' b'
+  => path (\lam i => f (p @ i) (q @ i))
+
+\func concat {A : \Type} {a b c : A} (p : a = b) (q : b = c) : a = c
+  => transport (\lam x => a = x) q p
+
+\func prodExt {A B : \Type} {p q : Prod A B} (h1 : p.fst = q.fst) (h2 : p.snd = q.snd) : p = q
+  => path (\lam i => \new Prod A B { | fst => h1 @ i | snd => h2 @ i })
+
+-- Natural number arithmetic
+\func isZeroType (n : Nat) : \Type
+  | 0 => Unit
+  | suc _ => Empty
+
+\func zeroNeqSuc {n : Nat} (p : 0 = suc n) : Empty
+  => transport isZeroType p (\new Unit)
+
+\func sucNeqZero {n : Nat} (p : suc n = 0) : Empty
+  => zeroNeqSuc (inv p)
+
+\func natPred (n : Nat) : Nat
+  | 0 => 0
+  | suc n => n
+
+\func sucInj {m n : Nat} (p : suc m = suc n) : m = n
+  => pmap natPred p
+
+\func natZeroLeft (n : Nat) : 0 Nat.+ n = n
+  | 0 => idp
+  | suc n => pmap suc (natZeroLeft n)
+
+\func natSucLeft (m n : Nat) : suc m Nat.+ n = suc (m Nat.+ n)
+  | m, 0 => idp
+  | m, suc n => pmap suc (natSucLeft m n)
+
+\func natAddComm (m n : Nat) : m Nat.+ n = n Nat.+ m
+  | m, 0 => inv (natZeroLeft m)
+  | m, suc n => concat (pmap suc (natAddComm m n)) (inv (natSucLeft n m))
+
+\func natAddAssoc (a b c : Nat) : (a Nat.+ b) Nat.+ c = a Nat.+ (b Nat.+ c)
+  | a, b, 0 => idp
+  | a, b, suc c => pmap suc (natAddAssoc a b c)
+
+\func natMulZeroLeft (n : Nat) : 0 Nat.* n = 0
+  | 0 => idp
+  | suc n => natMulZeroLeft n
+
+\func natMulSucLeft (m n : Nat) : suc m Nat.* n = (m Nat.* n) Nat.+ n
+  | m, 0 => idp
+  | m, suc n =>
+    \let
+      | ih => natMulSucLeft m n
+      | step1 : suc ((suc m Nat.* n) Nat.+ m) = suc (((m Nat.* n) Nat.+ n) Nat.+ m)
+        => pmap (\lam x => suc (x Nat.+ m)) ih
+      | step2 : ((m Nat.* n) Nat.+ n) Nat.+ m = (m Nat.* n) Nat.+ (n Nat.+ m)
+        => natAddAssoc (m Nat.* n) n m
+      | step3 : (m Nat.* n) Nat.+ (n Nat.+ m) = (m Nat.* n) Nat.+ (m Nat.+ n)
+        => pmap (\lam x => (m Nat.* n) Nat.+ x) (natAddComm n m)
+      | step4 : (m Nat.* n) Nat.+ (m Nat.+ n) = ((m Nat.* n) Nat.+ m) Nat.+ n
+        => inv (natAddAssoc (m Nat.* n) m n)
+    \in concat step1 (pmap suc (concat step2 (concat step3 step4)))
+
+\func natMulComm (m n : Nat) : m Nat.* n = n Nat.* m
+  | m, 0 => inv (natMulZeroLeft m)
+  | m, suc n => concat (pmap (\lam x => x Nat.+ m) (natMulComm m n)) (inv (natMulSucLeft n m))
+
+-- Canonical signed integers ZInt (isomorphic to Z, avoiding HIT endpoint conditions)
+\data ZInt
+  | zpos Nat
+  | znegSuc Nat -- represents -(n + 1)
+
+\func zZero : ZInt => zpos 0
+\func zOne  : ZInt => zpos 1
+\func zNegOne : ZInt => znegSuc 0
+
+\func zFromNegNat (n : Nat) : ZInt
+  | 0 => zpos 0
+  | suc k => znegSuc k
+
+\func zDiff (a b : Nat) : ZInt
+  | 0, 0 => zpos 0
+  | suc a, 0 => zpos (suc a)
+  | 0, suc b => znegSuc b
+  | suc a, suc b => zDiff a b
+
+\func zNeg (x : ZInt) : ZInt
+  | zpos 0 => zpos 0
+  | zpos (suc n) => znegSuc n
+  | znegSuc n => zpos (suc n)
+
+\func zAdd (x y : ZInt) : ZInt
+  | zpos a, zpos b => zpos (a Nat.+ b)
+  | znegSuc a, znegSuc b => znegSuc (suc (a Nat.+ b))
+  | zpos a, znegSuc b => zDiff a (suc b)
+  | znegSuc a, zpos b => zDiff b (suc a)
+
+\func zAbs (x : ZInt) : Nat
+  | zpos n => n
+  | znegSuc n => suc n
+
+\func zMul (x y : ZInt) : ZInt
+  | zpos a, zpos b => zpos (a Nat.* b)
+  | znegSuc a, znegSuc b => zpos (suc a Nat.* suc b)
+  | zpos a, znegSuc b => zFromNegNat (a Nat.* suc b)
+  | znegSuc a, zpos b => zFromNegNat (suc a Nat.* b)
+
+\func zScale (p : Nat) (x : ZInt) : ZInt
+  | p, zpos n => zpos (p Nat.* n)
+  | p, znegSuc n => zFromNegNat (p Nat.* suc n)
+
+\func zDiffSelf (n : Nat) : zDiff n n = zpos 0
+  | 0 => idp
+  | suc n => zDiffSelf n
+
+\func zAddRightNeg (x : ZInt) : zAdd x (zNeg x) = zpos 0
+  | zpos 0 => idp
+  | zpos (suc n) => zDiffSelf n
+  | znegSuc n => zDiffSelf n
+
+\func zAddLeftNeg (x : ZInt) : zAdd (zNeg x) x = zpos 0
+  | zpos 0 => idp
+  | zpos (suc n) => zDiffSelf n
+  | znegSuc n => zDiffSelf n
+
+\func zNegInvolutive (x : ZInt) : zNeg (zNeg x) = x
+  | zpos 0 => idp
+  | zpos (suc n) => idp
+  | znegSuc n => idp
+
+\func zAddZeroLeft (x : ZInt) : zAdd (zpos 0) x = x
+  | zpos n => pmap zpos (natZeroLeft n)
+  | znegSuc n => idp
+
+\func zMulComm (x y : ZInt) : zMul x y = zMul y x
+  | zpos a, zpos b => pmap zpos (natMulComm a b)
+  | znegSuc a, znegSuc b => pmap zpos (natMulComm (suc a) (suc b))
+  | zpos a, znegSuc b => pmap zFromNegNat (natMulComm a (suc b))
+  | znegSuc a, zpos b => pmap zFromNegNat (natMulComm (suc a) b)
+
+\func zSquareNonNeg (x : ZInt) : zMul x x = zpos (zAbs x Nat.* zAbs x)
+  | zpos a => idp
+  | znegSuc a => idp

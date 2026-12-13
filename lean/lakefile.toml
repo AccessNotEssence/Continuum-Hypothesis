@@ -1,0 +1,14 @@
+name = "ContinuumHypothesis"
+version = "0.2.0"
+keywords = ["math", "logic", "set-theory", "forcing", "formal-verification"]
+defaultTargets = ["ContinuumHypothesis", "continuum_verify"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "ContinuumHypothesis"
+
+[[lean_exe]]
+name = "continuum_verify"
+root = "Main"
