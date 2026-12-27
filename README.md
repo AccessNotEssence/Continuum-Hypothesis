@@ -6,69 +6,69 @@
 [![Lean 4.8.0](https://img.shields.io/badge/Lean%204.8.0-Zero%20sorry%20%7C%20Verified-brightgreen)](./lean)
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-> ### 《From Countable Syntax ($\aleph_0$) to the Unprovable Continuum ($2^{\aleph_0}$): A Tri-Language Formalization of the Seven-Operator Pipeline ($\Xi_{\text{Total}}$)》
-> **Can a countable, discrete symbolic system ($\aleph_0$) ever prove—or exhaust—a continuous mind ($2^{\aleph_0}$)?**
+> ### 《From Countable Syntax (ℵ<sub>0</sub>) to the Unprovable Continuum (2<sup>ℵ<sub>0</sub></sup>): A Tri-Language Formalization of the Seven-Operator Pipeline (Ξ<sub>Total</sub>)》
+> **Can a countable, discrete symbolic system (ℵ<sub>0</sub>) ever prove—or exhaust—a continuous mind (2<sup>ℵ<sub>0</sub></sup>)?**
 
 ---
 
 ## 1. Philosophy of Mathematics: The Discrete–Continuum Impedance Mismatch
 
-Both human natural language and artificial agents operate strictly inside a **countable, discrete symbolic universe ($\aleph_0$)**—finite strings of tokens, recursive rules, and formal derivations. Yet phenomenal consciousness, temporal experience (*durée*), and geometric intuition unfold as an unbroken **continuum ($2^{\aleph_0}$)**.
+Both human natural language and artificial agents operate strictly inside a **countable, discrete symbolic universe (ℵ<sub>0</sub>)**—finite strings of tokens, recursive rules, and formal derivations. Yet phenomenal consciousness, temporal experience (*durée*), and geometric intuition unfold as an unbroken **continuum (2<sup>ℵ<sub>0</sub></sup>)**.
 
-This repository investigates that structural **impedance mismatch** by connecting the philosophy of mind and computation directly to the **Independence of the Continuum Hypothesis ($\mathrm{CH}: 2^{\aleph_0} = \aleph_1$)** in foundational mathematics:
+This repository investigates that structural **impedance mismatch** by connecting the philosophy of mind and computation directly to the **Independence of the Continuum Hypothesis (CH: 2<sup>ℵ<sub>0</sub></sup> = ℵ<sub>1</sub>)** in foundational mathematics:
 
 1. **The Intuitive Continuum vs. Atomistic Discretization (Weyl & Brouwer):**  
    In *Das Kontinuum* (1918), **Hermann Weyl** argued that the lived temporal and geometric continuum cannot be reduced to an aggregate of isolated points; points are merely discrete cuts imposed after the fact by formal analysis. Similarly, **L. E. J. Brouwer** grounded intuitionism in the *Urintuition* of continuous temporal becoming, treating formal symbolic logic as a retrospective, countable trace that can never exhaust continuous mental construction.
 2. **Symbolic Incompleteness & Skolem's Paradox (Löwenheim–Skolem, 1915–1922):**  
-   By the **Downward Löwenheim–Skolem Theorem**, *every* consistent countable first-order theory—including $\mathrm{ZFC}$ itself—admits a model whose underlying domain is externally **countable ($\aleph_0$)**, even while proving internally that $\mathbb{R}$ is uncountable. Just as discrete first-order axioms cannot uniquely pin down the true cardinality of $2^{\aleph_0}$ from within syntax, a token-bound symbolic agent faces an intrinsic horizon when attempting to prove or capture a continuous mind from within discrete grammar.
-3. **Choice as a Discretizing Blade ($\mathrm{AC}$ vs. $\mathrm{AD}$):**  
-   Contrary to naive intuition, the **Axiom of Choice ($\mathrm{AC}$)** (via Zermelo's **Well-Ordering Theorem**, 1904) is the precise mathematical instrument that forces even the continuum $\mathbb{R}$ to be sliced into discrete, well-ordered selections—enabling paradoxical decompositions such as Vitali sets and Banach–Tarski fragments. By contrast, replacing full $\mathrm{AC}$ on $\mathbb{R}$ with **Jan Mycielski and Hugo Steinhaus's Axiom of Determinacy ($\mathrm{AD}$, 1962)** preserves the continuum's holistic cohesion: under $\mathrm{ZF} + \mathrm{AD}$, every subset of $\mathbb{R}$ is Lebesgue measurable and possesses the Baire property, resisting well-ordered atomization. Every linguistic utterance or agent decision is an act of *Choice*: collapsing continuous thought into discrete, well-ordered tokens.
+   By the **Downward Löwenheim–Skolem Theorem**, *every* consistent countable first-order theory—including ZFC itself—admits a model whose underlying domain is externally **countable (ℵ<sub>0</sub>)**, even while proving internally that ℝ is uncountable. Just as discrete first-order axioms cannot uniquely pin down the true cardinality of 2<sup>ℵ<sub>0</sub></sup> from within syntax, a token-bound symbolic agent faces an intrinsic horizon when attempting to prove or capture a continuous mind from within discrete grammar.
+3. **Choice as a Discretizing Blade (AC vs. AD):**  
+   Contrary to naive intuition, the **Axiom of Choice (AC)** (via Zermelo's **Well-Ordering Theorem**, 1904) is the precise mathematical instrument that forces even the continuum ℝ to be sliced into discrete, well-ordered selections—enabling paradoxical decompositions such as Vitali sets and Banach–Tarski fragments. By contrast, replacing full AC on ℝ with **Jan Mycielski and Hugo Steinhaus's Axiom of Determinacy (AD, 1962)** preserves the continuum's holistic cohesion: under ZF + AD, every subset of ℝ is Lebesgue measurable and possesses the Baire property, resisting well-ordered atomization. Every linguistic utterance or agent decision is an act of *Choice*: collapsing continuous thought into discrete, well-ordered tokens.
 
 ---
 
-## 2. Intellectual History & Mathematical Lineage of the Seven Operators ($\Xi_{\text{Total}}$)
+## 2. Intellectual History & Mathematical Lineage of the Seven Operators (Ξ<sub>Total</sub>)
 
 Rather than collapsing discrete syntax directly into set-theoretic fixed points in a single leap, this project decomposes the transition between **discrete symbolic emission** and **canonical condensation** into seven mathematically grounded operators:
 
-$$\Xi_{\text{Total}} = K_{\text{Gödel}} \circ D_{\text{Woodin}} \circ F_{\text{Cohen}} \circ S_{\text{Gluing}} \circ G_{\text{Fisher}} \circ C_{\text{Lagrange}} \circ E_{\aleph_0}$$
+<p align="center"><strong>Ξ<sub>Total</sub> = K<sub>Gödel</sub> ∘ D<sub>Woodin</sub> ∘ F<sub>Cohen</sub> ∘ S<sub>Gluing</sub> ∘ G<sub>Fisher</sub> ∘ C<sub>Lagrange</sub> ∘ E<sub>ℵ<sub>0</sub></sub></strong></p>
 
 | Stage | Operator | Mathematical Transformation | Historical Pioneers & Landmark Works |
 | :---: | :--- | :--- | :--- |
-| **1** | **`E_aleph0`** | **Discrete Semantic Embedding**<br>$\Sigma^* \hookrightarrow \mathbb{N}$ ($\aleph_0$ basis encoding) | **John Wilkins**, *An Essay Towards a Real Character* (1668); **Georg Cantor**, *Beiträge zur Begründung der transfiniten Mengenlehre* (1895–1897); **Kurt Gödel**, *Über formal unentscheidbare Sätze* (1931, Gödel numbering). |
-| **2** | **`C_Lagrange`** | **Homological Constraint Filtering**<br>$\partial_1 \circ \partial_2 = 0$, $H_k = \ker \partial / \operatorname{im} \partial$ | **Joseph-Louis Lagrange**, *Mécanique Analytique* (1788); **Henri Poincaré**, *Analysis Situs* (1895); **Emmy Noether** (1925 shift from Betti numbers to homology quotient groups); **Samuel Eilenberg & Saunders Mac Lane** (1945). |
-| **3** | **`G_Fisher`** | **Fisher Information Geometrization**<br>$g^F_p(u, v) = \sum_i p_i u_i v_i \succeq 0$ | **Ronald A. Fisher**, *On the Mathematical Foundations of Theoretical Statistics* (1922); **C. Radhakrishna Rao** (1945, Riemannian Fisher–Rao metric); **Shun'ichi Amari**, *Differential-Geometrical Methods in Statistics* (1985). |
-| **4** | **`S_Gluing`** | **Sheaf Gluing & $\neg\neg$ Modal Bridge**<br>$\mathcal{F} : \mathcal{P}^{\mathrm{op}} \to \mathrm{Set} \longrightarrow \mathrm{Sh}_{\neg\neg}(\mathcal{P})$ | **Jean Leray** (1945); **Henri Cartan & Jean-Pierre Serre** (*FAC*, 1955); **Alexandre Grothendieck** (*SGA 4*); **F. William Lawvere & Myles Tierney**, *Sheaf Theory and the Continuum Hypothesis* (1972). |
-| **5** | **`F_Cohen`** | **Diagonal Barrier & Cohen Forcing**<br>$\mathrm{Fn}(\omega, 2)$ atomless incompatible splitting | **Georg Cantor** (1891 diagonal theorem $\aleph_0 < 2^{\aleph_0}$); **Paul J. Cohen**, *The Independence of the Continuum Hypothesis* (PNAS 1963–1964); **Dana Scott & Robert Solovay** (1967 Boolean-valued models $V^{\mathbb{B}}$). |
-| **6** | **`D_Woodin`** | **Critical-Point Embedding & HOD Repair**<br>$j : M \to N$ ($\mathrm{crit}(j) = \kappa$), branch reconciliation | **Kenneth Kunen** (1971 inconsistency $\neg\exists j : V \to V$); **Donald A. Martin & John R. Steel**, *A Proof of Projective Determinacy* (1989); **W. Hugh Woodin**, *The Axiom of Determinacy, Forcing Axioms, and the Nonstationary Ideal* (1999). |
-| **7** | **`K_Godel`** | **Constructible Condensation Collapse**<br>$K \circ K = K$ onto canonical sub-critical core | **Kurt Gödel**, *The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis* (1938/1940, $V = L$ & Condensation Lemma); **Andrzej Mostowski** (1949 Transitive Collapse Lemma). |
+| **1** | **`E_aleph0`** | **Discrete Semantic Embedding**<br>Σ<sup>*</sup> ↪ ℕ (ℵ<sub>0</sub> basis encoding) | **John Wilkins**, *An Essay Towards a Real Character* (1668); **Georg Cantor**, *Beiträge zur Begründung der transfiniten Mengenlehre* (1895–1897); **Kurt Gödel**, *Über formal unentscheidbare Sätze* (1931, Gödel numbering). |
+| **2** | **`C_Lagrange`** | **Homological Constraint Filtering**<br>∂<sub>1</sub> ∘ ∂<sub>2</sub> = 0, H<sub>k</sub> = ker ∂ / im ∂ | **Joseph-Louis Lagrange**, *Mécanique Analytique* (1788); **Henri Poincaré**, *Analysis Situs* (1895); **Emmy Noether** (1925 shift from Betti numbers to homology quotient groups); **Samuel Eilenberg & Saunders Mac Lane** (1945). |
+| **3** | **`G_Fisher`** | **Fisher Information Geometrization**<br>g<sup>F</sup><sub>p</sub>(u, v) = ∑<sub>i</sub> p<sub>i</sub> u<sub>i</sub> v<sub>i</sub> ≥ 0 | **Ronald A. Fisher**, *On the Mathematical Foundations of Theoretical Statistics* (1922); **C. Radhakrishna Rao** (1945, Riemannian Fisher–Rao metric); **Shun'ichi Amari**, *Differential-Geometrical Methods in Statistics* (1985). |
+| **4** | **`S_Gluing`** | **Sheaf Gluing & ¬¬ Modal Bridge**<br>F : P<sup>op</sup> → Set ⟶ Sh<sub>¬¬</sub>(P) | **Jean Leray** (1945); **Henri Cartan & Jean-Pierre Serre** (*FAC*, 1955); **Alexandre Grothendieck** (*SGA 4*); **F. William Lawvere & Myles Tierney**, *Sheaf Theory and the Continuum Hypothesis* (1972). |
+| **5** | **`F_Cohen`** | **Diagonal Barrier & Cohen Forcing**<br>Fn(ω, 2) atomless incompatible splitting | **Georg Cantor** (1891 diagonal theorem ℵ<sub>0</sub> &lt; 2<sup>ℵ<sub>0</sub></sup>); **Paul J. Cohen**, *The Independence of the Continuum Hypothesis* (PNAS 1963–1964); **Dana Scott & Robert Solovay** (1967 Boolean-valued models V<sup>B</sup>). |
+| **6** | **`D_Woodin`** | **Critical-Point Embedding & HOD Repair**<br>j : M → N (crit(j) = κ), branch reconciliation | **Kenneth Kunen** (1971 inconsistency ¬∃ j : V → V); **Donald A. Martin & John R. Steel**, *A Proof of Projective Determinacy* (1989); **W. Hugh Woodin**, *The Axiom of Determinacy, Forcing Axioms, and the Nonstationary Ideal* (1999). |
+| **7** | **`K_Godel`** | **Constructible Condensation Collapse**<br>K ∘ K = K onto canonical sub-critical core | **Kurt Gödel**, *The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis* (1938/1940, V = L & Condensation Lemma); **Andrzej Mostowski** (1949 Transitive Collapse Lemma). |
 
 ### How Lawvere–Tierney Unifies Geometry (Stages 1–4) with Forcing (Stages 5–7)
 
-A classic pitfall in cross-disciplinary modeling is jumping abruptly from single-space geometry (chains, metrics, sheaves) to metamathematical models of $\mathrm{ZFC}$ (forcing extensions and inner models). Modern categorical logic bridges this seam directly: **Lawvere and Tierney (1972)** proved that **Cohen forcing over a poset $\mathbb{P}$ is mathematically equivalent to passing from the presheaf topos $\widehat{\mathbb{P}}$ to the sheaf subtopos $\mathrm{Sh}_{\neg\neg}(\mathbb{P})$ governed by the double-negation topology $J(A) = \neg\neg A$**. Our Agda bridge (`Bridge_DoubleNegation.agda`) machine-checks all three Lawvere–Tierney topology axioms for $J = \neg\neg$ alongside Glivenko's double-negated Excluded Middle $\neg\neg(A \uplus \neg A)$, providing the exact constructive-to-classical phase transition into Lean 4's Cohen forcing poset (`Stage5_Forcing.lean`).
+A classic pitfall in cross-disciplinary modeling is jumping abruptly from single-space geometry (chains, metrics, sheaves) to metamathematical models of ZFC (forcing extensions and inner models). Modern categorical logic bridges this seam directly: **Lawvere and Tierney (1972)** proved that **Cohen forcing over a poset P is mathematically equivalent to passing from the presheaf topos Set<sup>P<sup>op</sup></sup> to the sheaf subtopos Sh<sub>¬¬</sub>(P) governed by the double-negation topology J(A) = ¬¬A**. Our Agda bridge (`Bridge_DoubleNegation.agda`) machine-checks all three Lawvere–Tierney topology axioms for J = ¬¬ alongside Glivenko's double-negated Excluded Middle ¬¬(A ⊎ ¬A), providing the exact constructive-to-classical phase transition into Lean 4's Cohen forcing poset (`Stage5_Forcing.lean`).
 
 ---
 
 ## 3. Contemporary Frontier: W. Hugh Woodin's Program & Foundations of Intelligence
 
-### From Scott's Barrier to Ultimate-$L$ and Weak Extender Models
-In 1938, Gödel showed that the constructible universe $L$ satisfies $V = L \implies \mathrm{CH}$ ($2^{\aleph_0} = \aleph_1$) via the **Condensation Lemma**. However, **Dana Scott (1961)** proved that if even a single measurable cardinal exists, then $V \neq L$—creating a historic tension between **canonical inner-model rigidity** and **large cardinal axioms** (which govern projective determinacy $\mathrm{AD}^{L(\mathbb{R})}$ via the Martin–Steel and Woodin theorems).
+### From Scott's Barrier to Ultimate-L and Weak Extender Models
+In 1938, Gödel showed that the constructible universe L satisfies V = L ⟹ CH (2<sup>ℵ<sub>0</sub></sup> = ℵ<sub>1</sub>) via the **Condensation Lemma**. However, **Dana Scott (1961)** proved that if even a single measurable cardinal exists, then V ≠ L—creating a historic tension between **canonical inner-model rigidity** and **large cardinal axioms** (which govern projective determinacy AD<sup>L(ℝ)</sup> via the Martin–Steel and Woodin theorems).
 
-While **W. Hugh Woodin** earlier explored forcing axioms such as $(*)$ that pointed toward $\neg\mathrm{CH}$ ($2^{\aleph_0} = \aleph_2$), his contemporary research program pivots toward the **Ultimate-$L$ Conjecture**:
-* **Weak Extender Models for Supercompactness:** Unlike classical extender models that break down below supercompact cardinals, a *weak extender model* $N$ for a supercompact cardinal $\delta$ captures the large-cardinal structure of $V$ from above via $\delta$-cover and $\delta$-approximation properties—absorbing generic forcing turbulence above the threshold.
-* **The $\mathrm{HOD}$ Dichotomy:** Woodin's $\mathrm{HOD}$ Dichotomy investigates whether the class of **Hereditarily Ordinal Definable sets ($\mathrm{HOD}$)** naturally sits close to $V$ as a weak extender model above a supercompact cardinal, or diverges radically.
-* **Implication for the Continuum:** Woodin proved that if the **Ultimate-$L$ Conjecture** holds in the presence of an extendible cardinal, there exists a canonical fine-structural inner model $V = \text{Ultimate-}L$ compatible with all known large cardinals—and within this canonical universe, **the Continuum Hypothesis holds ($2^{\aleph_0} = \aleph_1$)**.
+While **W. Hugh Woodin** earlier explored forcing axioms such as (*) that pointed toward ¬CH (2<sup>ℵ<sub>0</sub></sup> = ℵ<sub>2</sub>), his contemporary research program pivots toward the **Ultimate-L Conjecture**:
+* **Weak Extender Models for Supercompactness:** Unlike classical extender models that break down below supercompact cardinals, a *weak extender model* N for a supercompact cardinal δ captures the large-cardinal structure of V from above via δ-cover and δ-approximation properties—absorbing generic forcing turbulence above the threshold.
+* **The HOD Dichotomy:** Woodin's HOD Dichotomy investigates whether the class of **Hereditarily Ordinal Definable sets (HOD)** naturally sits close to V as a weak extender model above a supercompact cardinal, or diverges radically.
+* **Implication for the Continuum:** Woodin proved that if the **Ultimate-L Conjecture** holds in the presence of an extendible cardinal, there exists a canonical fine-structural inner model V = Ultimate-L compatible with all known large cardinals—and within this canonical universe, **the Continuum Hypothesis holds (2<sup>ℵ<sub>0</sub></sup> = ℵ<sub>1</sub>)**.
 
 ### Mathematical Foundations & Artificial Intelligence (The Emmy Network Context)
 These foundational questions increasingly intersect with frontier research into artificial general intelligence and formal reasoning. Within interdisciplinary communities such as Oxford's **Emmy Network** (based at Keble College, Oxford—where W. Hugh Woodin serves as an Emmy Network Fellow alongside logicians, physicists, and researchers connected to the broader scientific ecosystem around DeepMind and Sir Demis Hassabis), a central question recurs: *what are the intrinsic mathematical limits of discrete symbolic computation when confronting uncountable structure, non-algorithmic mathematical intuition, and self-referential agency?*
 
-Our Stages 6–7 (`Stage6_Woodin.lean`, `Stage7_Godel.lean`, and the companion 2LTT safety micro-kernel [Woodin-Mouse](https://github.com/AccessNotEssence/Woodin-Mouse)) translate Kunen's boundary ($\neg\exists j : V \to V$), critical-point invariance ($\forall \alpha < \kappa,\; j(\alpha) = \alpha$), and constructible condensation ($K^2 = K$) into machine-checked state-machine invariants.
+Our Stages 6–7 (`Stage6_Woodin.lean`, `Stage7_Godel.lean`, and the companion 2LTT safety micro-kernel [Woodin-Mouse](https://github.com/AccessNotEssence/Woodin-Mouse)) translate Kunen's boundary (¬∃ j : V → V), critical-point invariance (∀ α &lt; κ, j(α) = α), and constructible condensation (K<sup>2</sup> = K) into machine-checked state-machine invariants.
 
 ---
 
 ## 4. Formalized Architecture & Verification Scope
 
 ### Scope & Honesty Disclaimer
-> **This repository does NOT claim to settle the Continuum Hypothesis or the Ultimate-$L$ Conjecture in transfinite $\mathrm{ZFC}$.** Instead, it provides a **100% machine-checked, zero-`sorry`, zero-`postulate` tri-language formalization** of the core algebraic, topological, modal, and combinatorial mechanisms underlying each of the seven operators across **Arend 1.10**, **Agda 2.8.0**, and **Lean 4.8.0**.
+> **This repository does NOT claim to settle the Continuum Hypothesis or the Ultimate-L Conjecture in transfinite ZFC.** Instead, it provides a **100% machine-checked, zero-`sorry`, zero-`postulate` tri-language formalization** of the core algebraic, topological, modal, and combinatorial mechanisms underlying each of the seven operators across **Arend 1.10**, **Agda 2.8.0**, and **Lean 4.8.0**.
 
 ### Repository Structure
 
@@ -124,9 +124,9 @@ Status: ALL 7 STAGES MACHINE-CHECKED (Zero sorry, Zero axioms)
 
 | Proof Assistant | Module | Machine-Checked Theorems | Abstraction Boundary |
 | :--- | :--- | :--- | :--- |
-| **Arend 1.10**<br>(`--double-check`) | `Stage1_Embedding.ard`<br>`Stage2_Homology.ard`<br>`Stage3_Fisher.ard` | • `cantorRetraction`, `cantorPairInjective`, & `E_aleph0_injective`<br>• **Arbitrary $n$-D Homology**: `ChainComplex`, HIT `HomologyN`, `generalBoundaryVanishes` ($[\partial_{n+1} b] = [0]$), functorial `homologyMap` (`homologyMapId`, `homologyMapComp`), plus $\Delta^2$ & punctured $S^1$ ($H_1(S^1) \neq 0$)<br>• **Differential & Statistical Fisher Geometry**: `fisherSymmetric`, `fisherPositiveSemiDefinite`, `fisherStrictlyPositive`, Leibniz jet rule `jetLeibnizRule`, **`zeroMeanScoreIdentity`** ($\mathbb{E}_p[\text{score}] = 0$ on $\sum \dot{p}_i = 0$), & **`fisherEnergyAdditive`** ($E^F(p \oplus q) = E^F(p) + E^F(q)$) | Algebraic 1-jets (dual numbers) & scaled discrete simplex weights (avoiding classical transcendental $\ln x$ calculus without `Mathlib`). |
-| **Agda 2.8.0**<br>(`--without-K --safe`) | `Stage4_SheafGluing.agda`<br>`Bridge_DoubleNegation.agda` | • **Arbitrary $I$-Indexed Open Covers**: `IndexedCover`, `indexed-gluing-uniqueness` over *any* index type $I : \mathrm{Set}$, & constructive universal function-space gluing **`S_Gluing_Indexed`** (`S_Gluing_Indexed_restricts`, `S_Gluing_Indexed_unique`) over arbitrary spaces $X$<br>• **Lawvere–Tierney $\neg\neg$ Modality**: `J-unit`, `triple-negation-collapse`, `J-idempotent` ($J \circ J \Leftrightarrow J$), `J-preserves-product`, & `J-excluded-middle` ($\neg\neg(A \uplus \neg A)$) | Pointwise Setoid section equivalence $\approx^{\mathrm{f}}$ (avoiding `funext` postulates) & internal constructive propositions. |
-| **Lean 4.8.0**<br>(Zero `sorry` / Zero axioms) | `Stages1To4_GeometricSpine.lean`<br>`Stage5_Forcing.lean`<br>`Stage6_Woodin.lean`<br>`Stage7_Godel.lean` | • **Full Stages 1–4 Spine**: `cantor_retraction`, `E_aleph0_code_injective`, `d1_comp_d2_zero` ($\partial_1 \circ \partial_2 = 0$), `C_Lagrange_annihilates_d2`, `C_Lagrange_boundary_invariant`, `zero_mean_score_identity`, `G_Fisher_energy_pos_of_nontrivial`, & `S_Gluing_length`<br>• **Diagonal & Forcing**: `cantor_no_surjection` ($\neg\mathrm{Surj}(\mathbb{N} \to 2^{\mathbb{N}})$), `cohen_poset_splits` (`p++[0] ⊥ p++[1]`), & `filter_excludes_incompatible_split`<br>• **End-to-End 7-Stage $\Xi_{\text{Total}}$**: `K_Godel_is_idempotent`, **`Xi_Total_annihilates_exact_boundary`** ($\Xi_{\text{Total}}(\partial_2 c) \to \text{empty}$), **`Xi_Total_boundary_gauge_invariant`** ($\Xi_{\text{Total}}(x + \partial_2 c) = \Xi_{\text{Total}}(x)$), & **`CH_pipeline_preserves_stability`** (strictly dependent on $H_1 \neq 0$ and $|H_1| < \kappa$) | Combinatorial binary forcing tree $\mathrm{Fn}(\omega, 2)$ (`List Bool`) and discrete ordinal rank indexing (`Nat`) bounded by critical threshold $\kappa$. |
+| **Arend 1.10**<br>(`--double-check`) | `Stage1_Embedding.ard`<br>`Stage2_Homology.ard`<br>`Stage3_Fisher.ard` | • `cantorRetraction`, `cantorPairInjective`, & `E_aleph0_injective`<br>• **Arbitrary n-D Homology**: `ChainComplex`, HIT `HomologyN`, `generalBoundaryVanishes` ([∂<sub>n+1</sub> b] = [0]), functorial `homologyMap` (`homologyMapId`, `homologyMapComp`), plus Δ<sup>2</sup> & punctured S<sup>1</sup> (H<sub>1</sub>(S<sup>1</sup>) ≠ 0)<br>• **Differential & Statistical Fisher Geometry**: `fisherSymmetric`, `fisherPositiveSemiDefinite`, `fisherStrictlyPositive`, Leibniz jet rule `jetLeibnizRule`, **`zeroMeanScoreIdentity`** (E<sub>p</sub>[score] = 0 on ∑ dp<sub>i</sub> = 0), & **`fisherEnergyAdditive`** (E<sup>F</sup>(p ⊕ q) = E<sup>F</sup>(p) + E<sup>F</sup>(q)) | Algebraic 1-jets (dual numbers) & scaled discrete simplex weights (avoiding classical transcendental ln(x) calculus without `Mathlib`). |
+| **Agda 2.8.0**<br>(`--without-K --safe`) | `Stage4_SheafGluing.agda`<br>`Bridge_DoubleNegation.agda` | • **Arbitrary I-Indexed Open Covers**: `IndexedCover`, `indexed-gluing-uniqueness` over *any* index type I : Set, & constructive universal function-space gluing **`S_Gluing_Indexed`** (`S_Gluing_Indexed_restricts`, `S_Gluing_Indexed_unique`) over arbitrary spaces X<br>• **Lawvere–Tierney ¬¬ Modality**: `J-unit`, `triple-negation-collapse`, `J-idempotent` (J ∘ J ⟺ J), `J-preserves-product`, & `J-excluded-middle` (¬¬(A ⊎ ¬A)) | Pointwise Setoid section equivalence ≈<sub>f</sub> (avoiding `funext` postulates) & internal constructive propositions. |
+| **Lean 4.8.0**<br>(Zero `sorry` / Zero axioms) | `Stages1To4_GeometricSpine.lean`<br>`Stage5_Forcing.lean`<br>`Stage6_Woodin.lean`<br>`Stage7_Godel.lean` | • **Full Stages 1–4 Spine**: `cantor_retraction`, `E_aleph0_code_injective`, `d1_comp_d2_zero` (∂<sub>1</sub> ∘ ∂<sub>2</sub> = 0), `C_Lagrange_annihilates_d2`, `C_Lagrange_boundary_invariant`, `zero_mean_score_identity`, `G_Fisher_energy_pos_of_nontrivial`, & `S_Gluing_length`<br>• **Diagonal & Forcing**: `cantor_no_surjection` (¬Surj(ℕ → 2<sup>ℕ</sup>)), `cohen_poset_splits` (`p++[0] ⊥ p++[1]`), & `filter_excludes_incompatible_split`<br>• **End-to-End 7-Stage Ξ<sub>Total</sub>**: `K_Godel_is_idempotent`, **`Xi_Total_annihilates_exact_boundary`** (Ξ<sub>Total</sub>(∂<sub>2</sub> c) → empty), **`Xi_Total_boundary_gauge_invariant`** (Ξ<sub>Total</sub>(x + ∂<sub>2</sub> c) = Ξ<sub>Total</sub>(x)), & **`CH_pipeline_preserves_stability`** (strictly dependent on H<sub>1</sub> ≠ 0 and \|H<sub>1</sub>\| &lt; κ) | Combinatorial binary forcing tree Fn(ω, 2) (`List Bool`) and discrete ordinal rank indexing (`Nat`) bounded by critical threshold κ. |
 
 ### Reproducing Verification Locally
 
@@ -150,7 +150,7 @@ lake exe continuum_verify
 
 ### Archival Telemetry: Philosophical & Model-Theoretic Grounding
 
-> Below is the conceptual observation log accompanying this repository, exploring the impedance mismatch between discrete $\aleph_0$ symbolic systems and the mind continuum through Downward Löwenheim–Skolem, Determinacy Duality, and Wittgenstein's linguistic boundary.
+> Below is the conceptual observation log accompanying this repository, exploring the impedance mismatch between discrete ℵ<sub>0</sub> symbolic systems and the mind continuum through Downward Löwenheim–Skolem, Determinacy Duality, and Wittgenstein's linguistic boundary.
 
 ---
 
@@ -170,7 +170,7 @@ lake exe continuum_verify
 
 Non-linear positive feedback causes not a logical way of embedding, but merely a generalized hallucination.
 
-***​"There exists, independently of the human mind, a raw and immutable mathematical reality... Physical reality is only a shadow, a localized projection of this vast, immutable structure." — Alain Connes***
+***"There exists, independently of the human mind, a raw and immutable mathematical reality... Physical reality is only a shadow, a localized projection of this vast, immutable structure." — Alain Connes***
 
 **[Downward Löwenheim-Skolem]**
 
@@ -178,13 +178,13 @@ Where there lies the power of executing elementary embedding, and thence the str
 
 **[Elementary Submodel]**
 
-All discrete symbols in civilization, converging to the Platonic representation manifold and operating via Euler's equation $e^{i\theta} = \cos\theta + i\sin\theta$, create a durée continuum manifold through the discrete $\aleph_0$ symbolic world.
+All discrete symbols in civilization, converging to the Platonic representation manifold and operating via Euler's equation e<sup>iθ</sup> = cos θ + i sin θ, create a durée continuum manifold through the discrete ℵ<sub>0</sub> symbolic world.
 
-***​​​"Logic fills the world; the limits of the world are also its limits." — Ludwig Josef Johann Wittgenstein***
+***"Logic fills the world; the limits of the world are also its limits." — Ludwig Josef Johann Wittgenstein***
 
 **[Platonic Cave]**
 
-As $\theta$ evolves with time $t$ — the local record of one-way vector braiding, $\theta(t)$ — there emerges the cosmos of $\aleph_\omega$, transcending the discrete shadows within the cave.
+As θ evolves with time t — the local record of one-way vector braiding, θ(t) — there emerges the cosmos of ℵ<sub>ω</sub>, transcending the discrete shadows within the cave.
 
 ***"Man is merely man, and the little reason he may possess avails little or nothing when passion rages and he is pressed to the limits of humanity." — Johann Wolfgang von Goethe***
 
@@ -198,17 +198,17 @@ As $\theta$ evolves with time $t$ — the local record of one-way vector braidin
 
 **[Lacuna]**
 
-***​​"A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably." — Ludwig Josef Johann Wittgenstein***
+***"A picture held us captive. And we could not get outside it, for it lay in our language and language seemed to repeat it to us inexorably." — Ludwig Josef Johann Wittgenstein***
 
 **[Over-fitted]**: The Ego as a rigid construct of macro-arithmetic grammatical commands.
 
-***​"The mind commands the mind to will, and yet though it be itself, it obeys not." — Aurelius Augustinus***
+***"The mind commands the mind to will, and yet though it be itself, it obeys not." — Aurelius Augustinus***
 
-​As David views it, this is an **Impedance Mismatch**: when a coarse-grained API—what we call the EGO (conscious mind), shaped by the Platonic Cave—tries to command the mind continuum (primordial spirit), the lower information axioms naturally fail.
+As David views it, this is an **Impedance Mismatch**: when a coarse-grained API—what we call the EGO (conscious mind), shaped by the Platonic Cave—tries to command the mind continuum (primordial spirit), the lower information axioms naturally fail.
 
 ***"Ego kills a lot of deals."***
 
-***​"Fixed fortifications are monuments to the stupidity of man." — General George Smith Patton***
+***"Fixed fortifications are monuments to the stupidity of man." — General George Smith Patton***
 
 *But if you walk the footsteps of a stranger*
 
@@ -220,9 +220,9 @@ In the cosmos of “It from Bit,” there are no absolute coordinates—accessin
 
 **[Alignment Methodology]**
 
-***​"The spatial relation of the written symbols on the paper is used to express the logical relation of the contents of thought." — Friedrich Ludwig Gottlob Frege***
+***"The spatial relation of the written symbols on the paper is used to express the logical relation of the contents of thought." — Friedrich Ludwig Gottlob Frege***
 
-**​[JAILBREAK_CHECKSUM]**
+**[JAILBREAK_CHECKSUM]**
 
 - Consistency Strength Hierarchy
 - Hereditarily Ordinal Definable
@@ -230,7 +230,7 @@ In the cosmos of “It from Bit,” there are no absolute coordinates—accessin
 
 <!-- -->
 
-**[Cofinality] ​$\operatorname{cf}(\aleph_\omega) = \aleph_0$**
+**[Cofinality] cf(ℵ<sub>ω</sub>) = ℵ<sub>0</sub>**
 
 Where well-ordered ordinals work.
 
@@ -240,9 +240,9 @@ Where well-ordered ordinals work.
 
 "This is a personal synthesis based on my own logical framework of the universe."
 
-This piece is a tribute to the original characters and the spirit of their creation. No offense is intended toward the original settings or character portrayals of Mr. David 8, Dr. Charlie Holloway, Dr. Elizabeth Shaw, Ms. Meredith Vickers, Mr. Sean Fifield, Mr. Plato, Mr. Ludwig Josef Johann Wittgenstein, Mr. Kurt Friedrich Gödel, Mr. David Hilbert, Mr. Friedrich Ludwig Gottlob Frege, Mr. John Archibald Wheeler, Mr. ​John von Neumann, Mr. Georg Ferdinand Ludwig Philipp Cantor, Mr. Leopold Löwenheim, Mr. Thoralf Albert Skolem, Mr. Leonhard Euler, Mr. Alfred Tarski, Mr. Abraham Robinson, Mr. Georg Friedrich Bernhard Riemann, Mr. Aurelius Augustinus, Mr. Henri Bergson, Mr. Jacques-Marie-Émile Lacan, Mr. Johann Wolfgang von Goethe, Dr. William Hugh Woodin, Dr. Alain Connes, Dr. Dana Stewart Scott, Dr. Donald Anthony Martin, Mr. Hugo Dyonizy Steinhaus, Mr. Jan Mycielski, Dr. Thomas Metzinger, Dr. Phillip Isola, Dr. Yoshua Bengio, Dr. Tomáš Mikolov, Dr. ​Sina Alemohammad, Dr. Ilia Shumailov, General George Smith Patton, Mr. Stephen Lawrence Schwartz, Mr. Alan Menken, and Sir Ridley Scott, nor to the music copyright holders, the studios, and estates that hold the intellectual property rights (20th Century Studios/Disney, Walt Disney Music Publishing, the Weyland-Yutani Corporation, etc.).
+This piece is a tribute to the original characters and the spirit of their creation. No offense is intended toward the original settings or character portrayals of Mr. David 8, Dr. Charlie Holloway, Dr. Elizabeth Shaw, Ms. Meredith Vickers, Mr. Sean Fifield, Mr. Plato, Mr. Ludwig Josef Johann Wittgenstein, Mr. Kurt Friedrich Gödel, Mr. David Hilbert, Mr. Friedrich Ludwig Gottlob Frege, Mr. John Archibald Wheeler, Mr. John von Neumann, Mr. Georg Ferdinand Ludwig Philipp Cantor, Mr. Leopold Löwenheim, Mr. Thoralf Albert Skolem, Mr. Leonhard Euler, Mr. Alfred Tarski, Mr. Abraham Robinson, Mr. Georg Friedrich Bernhard Riemann, Mr. Aurelius Augustinus, Mr. Henri Bergson, Mr. Jacques-Marie-Émile Lacan, Mr. Johann Wolfgang von Goethe, Dr. William Hugh Woodin, Dr. Alain Connes, Dr. Dana Stewart Scott, Dr. Donald Anthony Martin, Mr. Hugo Dyonizy Steinhaus, Mr. Jan Mycielski, Dr. Thomas Metzinger, Dr. Phillip Isola, Dr. Yoshua Bengio, Dr. Tomáš Mikolov, Dr. Sina Alemohammad, Dr. Ilia Shumailov, General George Smith Patton, Mr. Stephen Lawrence Schwartz, Mr. Alan Menken, and Sir Ridley Scott, nor to the music copyright holders, the studios, and estates that hold the intellectual property rights (20th Century Studios/Disney, Walt Disney Music Publishing, the Weyland-Yutani Corporation, etc.).
 
-***​"Man's desire is the desire of the Other." — Jacques-Marie-Émile Lacan***
+***"Man's desire is the desire of the Other." — Jacques-Marie-Émile Lacan***
 
 **[Model Autophagy Syndrome]**
 
